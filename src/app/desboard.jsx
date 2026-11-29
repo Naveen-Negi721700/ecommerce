@@ -282,66 +282,43 @@ function App() {
             <div
               key={stat.title}
               className="bg-white p-6 rounded-2xl shadow-sm hover:shadow-md transition"
-            >
-              <div className="flex justify-between items-center">
-                <p className="text-gray-500 text-sm">{stat.title}</p>
-                <span className="text-2xl">{stat.icon}</span>
-              </div>
-
-              <h3 className="text-3xl font-bold mt-4">
-                {stat.value}
-              </h3>
-
-              <p className="text-green-600 text-sm mt-2">
-                {stat.change}
-              </p>
-            </div>
-          ))}
-        </section>
-
-        {/* Dashboard Grid */}
-        <section className="grid grid-cols-1 xl:grid-cols-3 gap-6">
-
-          {/* Activity Chart */}
-          <div className="xl:col-span-2 bg-white p-6 rounded-2xl shadow-sm">
-            <div className="flex justify-between items-center mb-8">
-              <div>
-                <h3 className="text-lg font-bold">Weekly Activity</h3>
-                <p className="text-sm text-gray-500">
-                  Your productivity this week
-                </p>
-              </div>
-
-              <select className="border rounded-lg p-2 text-sm outline-none">
-                <option>This Week</option>
-                <option>Last Week</option>
-                <opt
-          {/* Project Progress */}
-          <div className="bg-white p-6 rounded-2xl shadow-sm">
-            <h3 className="text-lg font-bold">Project Progress</h3>
-            <p className="text-gray-500 text-sm mt-1">
-              Overall completion
-            </p>
-
-            <form onSubmit={handlePayment}>
-
-              {paymentMethod === "card" && (
-                <div className="space-y-5">
-
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
-                      Cardholder Name
-                    </label>
-                    <input
-                      type="text"
-                      name="cardName"
-                      value={formData.cardName}
-                      onChange={handleChange}
-                      placeholder="Name on card"
-                      required
-                      className="w-full border border-gray-300 rounded-lg px-4 py-3 outline-none focus:border-indigo-600"
-                    />
-                  </div>
+      
+              
+                          </div>
+              
+                          {/* Social Links */}
+                          <div className="mt-16">
+                            <p className="font-semibold mb-5">Connect With Me</p>
+              
+                            <div className="flex gap-4">
+                              <a href="https://github.com" target="_blank" rel="noreferrer"
+                                className="bg-blue-500 p-3 rounded-full hover:bg-white hover:text-blue-600 transition">
+                                <Github size={20} />
+                              </a>
+              
+                              <a href="https://linkedin.com" target="_blank" rel="noreferrer"
+                                className="bg-blue-500 p-3 rounded-full hover:bg-white hover:text-blue-600 transition">
+                                <Linkedin size={20} />
+                              </a>
+              
+                              <a href="https://instagram.com" target="_blank" rel="noreferrer"
+                                className="bg-blue-500 p-3 rounded-full hover:bg-white hover:text-blue-600 transition">
+                                <Instagram size={20} />
+                              </a>
+                            </div>
+                          </div>
+              
+                        <
+              
+                            <button
+                              type="submit"
+                              className="w-full bg-blue-600 hover:bg-blue-700 py-3 rounded-lg font-semibold flex items-center justify-center gap-2 transition duration-300"
+                            >
+                              Send Message
+                              <Send size={18} />
+                            </button>
+              
+                          </form>
 
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">

@@ -1,231 +1,309 @@
 
 import React from "react";
+import {
+  ArrowRight,
+  Target,
+  Eye,
+  Lightbulb,
+  Users,
+  Award,
+  Rocket,
+  CheckCircle,
+} from "lucide-react";
 
-const team = [
-  {
-    name: "Alex Morgan",
-    role: "Founder & CEO",
-    image: "https://i.pravatar.cc/300?img=12",
-  },
-  {
-    name: "Sarah Johnson",
-    role: "Product Designer",
-    image: "https://i.pravatar.cc/300?img=47",
-  },
-  {
-    name: "David Wilson",
-    role: "Lead Developer",
-    image: "https://i.pravatar.cc/300?img=13",
-  },
-];
-
-function About() {
+const About = () => {
   return (
-    <div className="min-h-screen bg-[#f8f7fc] text-gray-800">
+    <div className="min-h-screen bg-white text-gray-900">
 
       {/* Hero Section */}
-      <section className="bg-[#17152b] text-white px-6 py-24 text-center">
-        <span className="text-purple-400 font-semibold uppercase tracking-widest text-sm">
-          About TaskFlow
-        </span>
+      <section className="bg-gradient-to-br from-violet-700 via-purple-700 to-indigo-800 text-white py-24 px-6">
+        <div className="max-w-6xl mx-auto text-center">
 
-        <h1 className="text-4xl md:text-6xl font-bold mt-5">
-          Making teamwork
-          <span className="text-purple-400"> effortless.</span>
-        </h1>
-
-        <p className="text-gray-400 max-w-2xl mx-auto mt-6 leading-7">
-          We help individuals and teams organize their work,
-          manage projects, and achieve their goals with confidence.
-        </p>
-
-        <button className="mt-8 bg-purple-600 hover:bg-purple-700 px-7 py-3 rounded-xl font-semibold transition">
-          Explore Our Platform
-        </button>
-      </section>
-
-      {/* Our Story */}
-      <section className="max-w-7xl mx-auto px-6 py-20 grid md:grid-cols-2 gap-14 items-center">
-
-        <div>
-          <span className="text-purple-600 font-semibold">
-            OUR STORY
+          <span className="bg-white/10 border border-white/20 px-5 py-2 rounded-full text-sm font-medium">
+            About Our Company
           </span>
 
-          <h2 className="text-3xl md:text-4xl font-bold mt-4">
-            Work smarter, not harder.
-          </h2>
+          <h1 className="text-4xl md:text-6xl font-bold mt-8 leading-tight">
+            We Build Ideas Into
+            <span className="block text-violet-200">
+              Amazing Experiences
+            </span>
+          </h1>
 
-          <p className="text-gray-500 mt-6 leading-8">
-            TaskFlow was created with one simple idea:
-            managing work should be simple, organized, and stress-free.
-            We believe that great ideas need great organization.
+          <p className="text-purple-100 max-w-2xl mx-auto mt-6 text-lg leading-relaxed">
+            We are a team of passionate creators, developers and thinkers
+            dedicated to building meaningful digital experiences
+            that make a difference.
           </p>
 
-          <p className="text-gray-500 mt-4 leading-8">
-            Our platform brings projects, tasks, and teams together
-            in one place so you can focus on what really matters.
-          </p>
-
-          <button className="mt-7 bg-[#17152b] text-white px-6 py-3 rounded-xl hover:bg-purple-700 transition">
-            Learn More →
+          <button className="mt-9 bg-white text-violet-700 px-8 py-4 rounded-xl font-semibold hover:bg-violet-100 transition flex items-center gap-2 mx-auto">
+            Explore More <ArrowRight size={18} />
           </button>
-        </div>
 
-        <div className="relative">
-          <img
-            src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=900"
-            alt="Team collaborating"
-            className="rounded-3xl shadow-xl w-full h-80 object-cover"
-          />
-
-          <div className="absolute -bottom-6 -left-4 md:-left-8 bg-white p-6 rounded-2xl shadow-xl">
-            <h3 className="text-3xl font-bold text-purple-600">
-              100%
-            </h3>
-            <p className="text-gray-500 text-sm">
-              Focus on productivity
-            </p>
-          </div>
         </div>
       </section>
 
-      {/* Statistics */}
-      <section className="bg-white py-16 px-6">
-        <div className="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+      {/* About Company */}
+      <section className="py-20 px-6">
+        <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-14 items-center">
 
-          {[
-            ["10K+", "Active Users"],
-            ["500+", "Projects Created"],
-            ["50+", "Countries"],
-            ["99%", "Customer Satisfaction"],
-          ].map(([number, label]) => (
-            <div key={label}>
-              <h3 className="text-4xl font-bold text-purple-600">
-                {number}
-              </h3>
-              <p className="text-gray-500 mt-2">{label}</p>
+          <div>
+            <span className="text-violet-600 font-semibold uppercase tracking-widest text-sm">
+              Who We Are
+            </span>
+
+            <h2 className="text-3xl md:text-4xl font-bold mt-4 leading-tight">
+              We Create Digital Solutions For Modern Businesses
+            </h2>
+
+            <p className="text-gray-500 mt-6 leading-8">
+              Our company focuses on transforming creative ideas into
+              powerful digital products. We believe technology should
+              make life easier, businesses smarter and experiences better.
+            </p>
+
+            <p className="text-gray-500 mt-4 leading-8">
+              From web development to innovative digital solutions,
+              we work with passion, creativity and dedication to
+              deliver quality results.
+            </p>
+
+            <div className="mt-8 space-y-4">
+
+              {[
+                "Creative and innovative solutions",
+                "Quality-focused development",
+                "Customer satisfaction",
+                "Continuous improvement",
+              ].map((item, index) => (
+                <div key={index} className="flex items-center gap-3">
+                  <CheckCircle className="text-violet-600" size={20} />
+                  <span className="text-gray-700 font-medium">{item}</span>
+                </div>
+              ))}
+
             </div>
-          ))}
+          </div>
+
+          <div className="relative">
+            <img
+              src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=900"
+              alt="Team working together"
+              className="rounded-3xl shadow-xl w-full h-[420px] object-cover"
+            />
+
+            <div className="absolute -bottom-6 -left-6 bg-violet-600 text-white p-7 rounded-2xl shadow-xl">
+              <h3 className="text-3xl font-bold">100%</h3>
+              <p className="text-sm text-violet-100 mt-1">
+                Passion & Dedication
+              </p>
+            </div>
+          </div>
 
         </div>
       </section>
 
       {/* Mission and Vision */}
-      <section className="max-w-7xl mx-auto px-6 py-20">
+      <section className="bg-gray-50 py-20 px-6">
+        <div className="max-w-6xl mx-auto">
 
-        <div className="text-center mb-14">
-          <span className="text-purple-600 font-semibold">
-            WHAT DRIVES US
-          </span>
-          <h2 className="text-3xl md:text-4xl font-bold mt-3">
-            Our Mission & Vision
-          </h2>
+          <div className="text-center mb-14">
+            <span className="text-violet-600 font-semibold uppercase tracking-widest text-sm">
+              Our Purpose
+            </span>
+            <h2 className="text-3xl md:text-4xl font-bold mt-3">
+              Mission & Vision
+            </h2>
+            <p className="text-gray-500 mt-4 max-w-xl mx-auto">
+              Our purpose drives everything we do and inspires us
+              to achieve something meaningful.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-8">
+
+            <div className="bg-white p-9 rounded-3xl shadow-sm border border-gray-100 hover:shadow-lg transition">
+              <div className="bg-violet-100 text-violet-600 w-14 h-14 rounded-2xl flex items-center justify-center">
+                <Target size={28} />
+              </div>
+
+              <h3 className="text-2xl font-bold mt-6">Our Mission</h3>
+
+              <p className="text-gray-500 leading-8 mt-4">
+                Our mission is to deliver innovative, reliable and
+                user-friendly digital solutions that help people and
+                businesses grow and succeed.
+              </p>
+            </div>
+
+            <div className="bg-white p-9 rounded-3xl shadow-sm border border-gray-100 hover:shadow-lg transition">
+              <div className="bg-indigo-100 text-indigo-600 w-14 h-14 rounded-2xl flex items-center justify-center">
+                <Eye size={28} />
+              </div>
+
+              <h3 className="text-2xl font-bold mt-6">Our Vision</h3>
+
+              <p className="text-gray-500 leading-8 mt-4">
+                Our vision is to become a trusted name in the digital
+                world by creating impactful technology and building
+                long-term relationships.
+              </p>
+            </div>
+
+          </div>
         </div>
+      </section>
 
-        <div className="grid md:grid-cols-2 gap-8">
+      {/* Our Values */}
+      <section className="py-20 px-6">
+        <div className="max-w-6xl mx-auto">
 
-          <div className="bg-white p-9 rounded-3xl shadow-sm hover:shadow-lg transition">
-            <div className="text-4xl mb-5">🎯</div>
-            <h3 className="text-2xl font-bold">Our Mission</h3>
-            <p className="text-gray-500 mt-4 leading-7">
-              To simplify project management and empower
-              everyone to work together more efficiently.
-            </p>
+          <div className="text-center mb-14">
+            <span className="text-violet-600 font-semibold uppercase tracking-widest text-sm">
+              What Drives Us
+            </span>
+            <h2 className="text-3xl md:text-4xl font-bold mt-3">
+              Our Core Values
+            </h2>
           </div>
 
-          <div className="bg-[#17152b] text-white p-9 rounded-3xl shadow-sm hover:shadow-lg transition">
-            <div className="text-4xl mb-5">🚀</div>
-            <h3 className="text-2xl font-bold">Our Vision</h3>
-            <p className="text-gray-400 mt-4 leading-7">
-              To create a world where teams can collaborate
-              without limits and turn their biggest ideas into reality.
-            </p>
-          </div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
 
+            {[
+              {
+                icon: Lightbulb,
+                title: "Innovation",
+                desc: "We believe in creative thinking and new ideas.",
+              },
+              {
+                icon: Users,
+                title: "Teamwork",
+                desc: "We achieve more by working together.",
+              },
+              {
+                icon: Award,
+                title: "Excellence",
+                desc: "We always aim to deliver the best quality.",
+              },
+              {
+                icon: Rocket,
+                title: "Growth",
+                desc: "We continuously learn, improve and grow.",
+              },
+            ].map((item, index) => {
+              const Icon = item.icon;
+
+              return (
+                <div
+                  key={index}
+                  className="p-7 rounded-2xl border border-gray-200 hover:border-violet-400 hover:shadow-xl transition group"
+                >
+                  <div className="bg-violet-100 text-violet-600 w-14 h-14 rounded-xl flex items-center justify-center group-hover:bg-violet-600 group-hover:text-white transition">
+                    <Icon size={27} />
+                  </div>
+
+                  <h3 className="text-xl font-bold mt-6">
+                    {item.title}
+                  </h3>
+
+                  <p className="text-gray-500 mt-3 leading-7">
+                    {item.desc}
+                  </p>
+                </div>
+              );
+            })}
+
+          </div>
         </div>
       </section>
 
       {/* Team Section */}
-      <section className="bg-white py-20 px-6">
+      <section className="bg-gray-50 py-20 px-6">
+        <div className="max-w-6xl mx-auto">
 
-        <div className="text-center mb-14">
-          <span className="text-purple-600 font-semibold">
-            MEET OUR TEAM
-          </span>
+          <div className="text-center mb-14">
+            <span className="text-violet-600 font-semibold uppercase tracking-widest text-sm">
+              Meet Our People
+            </span>
+            <h2 className="text-3xl md:text-4xl font-bold mt-3">
+              Our Creative Team
+            </h2>
+            <p className="text-gray-500 mt-4">
+              The talented people behind our success.
+            </p>
+          </div>
 
-          <h2 className="text-3xl md:text-4xl font-bold mt-3">
-            The people behind TaskFlow
-          </h2>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
 
-          <p className="text-gray-500 mt-4">
-            A team passionate about building better ways to work.
-          </p>
-        </div>
+            {[
+              {
+                name: "John Smith",
+                role: "Founder & CEO",
+                image: "photo-1500648767791-00dcc994a43e",
+              },
+              {
+                name: "Sarah Johnson",
+                role: "UI/UX Designer",
+                image: "photo-1534528741775-53994a69daeb",
+              },
+              {
+                name: "Michael Brown",
+                role: "Lead Developer",
+                image: "photo-1506794778202-cad84cf45f1d",
+              },
+            ].map((member, index) => (
+              <div
+                key={index}
+                className="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition group"
+              >
+                <div className="overflow-hidden">
+                  <img
+                    src={`https://images.unsplash.com/${member.image}?w=600`}
+                    alt={member.name}
+                    className="w-full h-72 object-cover group-hover:scale-105 transition duration-500"
+                  />
+                </div>
 
-        <div className="max-w-6xl mx-auto grid sm:grid-cols-2 md:grid-cols-3 gap-8">
+                <div className="p-6 text-center">
+                  <h3 className="text-xl font-bold">{member.name}</h3>
+                  <p className="text-violet-600 mt-2">{member.role}</p>
+                </div>
+              </div>
+            ))}
 
-          {team.map((person) => (
-            <div
-              key={person.name}
-              className="bg-[#f8f7fc] rounded-2xl p-5 text-center hover:-translate-y-2 transition duration-300"
-            >
-              <img
-                src={person.image}
-                alt={person.name}
-                className="w-32 h-32 rounded-full object-cover mx-auto"
-              />
-
-              <h3 className="text-xl font-bold mt-5">
-                {person.name}
-              </h3>
-
-              <p className="text-purple-600 mt-2">
-                {person.role}
-              </p>
-            </div>
-          ))}
-
+          </div>
         </div>
       </section>
 
       {/* CTA Section */}
-      <section className="px-6 py-20">
-        <div className="max-w-5xl mx-auto bg-gradient-to-r from-purple-700 to-indigo-600 rounded-3xl p-10 md:p-16 text-center text-white">
+      <section className="py-20 px-6">
+        <div className="max-w-5xl mx-auto bg-gradient-to-r from-violet-700 to-indigo-700 rounded-3xl p-10 md:p-16 text-center text-white">
 
           <h2 className="text-3xl md:text-4xl font-bold">
-            Ready to get more done?
+            Ready To Work With Us?
           </h2>
 
-          <p className="text-purple-100 mt-5 max-w-xl mx-auto">
-            Start organizing your projects and make every day
-            more productive with TaskFlow.
+          <p className="text-violet-100 mt-5 max-w-xl mx-auto leading-7">
+            Let's turn your ideas into reality. Get in touch with
+            our team and start building something amazing.
           </p>
 
-          <button className="mt-8 bg-white text-purple-700 px-8 py-3 rounded-xl font-bold hover:bg-purple-50 transition">
-            Get Started Now →
+          <button className="mt-8 bg-white text-violet-700 px-8 py-4 rounded-xl font-semibold hover:bg-violet-100 transition inline-flex items-center gap-2">
+            Contact Us <ArrowRight size={18} />
           </button>
 
         </div>
       </section>
 
       {/* Footer */}
-      <footer className="bg-[#17152b] text-gray-400 py-8 px-6 text-center">
-        <h2 className="text-white text-2xl font-bold">
-          Task<span className="text-purple-400">Flow.</span>
-        </h2>
-
-        <p className="mt-3 text-sm">
-          Making teamwork effortless.
-        </p>
-
-        <p className="mt-6 text-xs">
-          © 2026 TaskFlow. All rights reserved.
+      <footer className="bg-gray-950 text-gray-400 py-8 px-6 text-center">
+        <p>
+          © 2026 YourCompany. All rights reserved.
         </p>
       </footer>
 
     </div>
   );
-}
+};
 
 export default About;
