@@ -35,14 +35,7 @@ const Card = () => {
             className="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-xl transition duration-300"
           >
 
-            {/* Product Image */}
-            <div className="h-64 bg-gray-50 overflow-hidden">
-              <img
-                src={product.image}
-                alt={product.name}
-                className="w-full h-full object-cover hover:scale-110 transition duration-500"
-              />
-            </div>
+
 
             {/* Product Details */}
             <div className="p-6">
@@ -64,22 +57,7 @@ const Card = () => {
                 {product.description}
               </p>
 
-              {/* Price and Button */}
-              <div className="flex justify-between items-center mt-6">
-
-                <span className="text-2xl font-bold text-violet-600">
-                  {product.price}
-                </span>
-
-                <button
-                  onClick={() => alert(`${product.name} added to cart!`)}
-                  className="flex items-center gap-2 bg-violet-600 hover:bg-violet-700 text-white px-4 py-3 rounded-xl transition"
-                >
-                  <ShoppingCart size={18} />
-                  Add to Cart
-                </button>
-
-              </div>
+              
             </div>
 
           </div>
