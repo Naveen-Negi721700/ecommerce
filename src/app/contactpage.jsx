@@ -39,18 +39,7 @@ const Contact = () => {
 
         {/* Heading */}
         <div className="text-center mb-14">
-          <p className="text-blue-400 font-semibold tracking-widest uppercase mb-3">
-            Get In Touch
-          </p>
-
-          <h1 className="text-4xl md:text-5xl font-bold mb-4">
-            Let's Work Together
-          </h1>
-
-          <p className="text-gray-400 max-w-xl mx-auto">
-            Have a project in mind or just want to say hello?
-            Feel free to contact me. I'd love to hear from you.
-          </p>
+         
         </div>
 
         {/* Main Content */}
@@ -59,9 +48,7 @@ const Contact = () => {
           {/* Contact Information */}
           <div className="bg-blue-600 p-8 md:p-12">
 
-            <h2 className="text-2xl font-bold mb-4">
-              Contact Information
-            </h2>
+            
 
             <p className="text-blue-100 mb-10">
               Let's connect! You can reach me through the following details.
@@ -134,6 +121,200 @@ const Contact = () => {
               </button>
 
             </form>
+
+import React, { useState } from "react";
+import { User, Mail, Lock, Phone, UserRound } from "lucide-react";
+
+const Form = () => {
+
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    password: "",
+    phone: "",
+    gender: "",
+  });
+
+  // Handle Input Changes
+  const handleChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
+    });
+  };
+
+  // Handle Form Submit
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    console.log("Form Data:", formData);
+
+    alert("Registration Successful!");
+
+    setFormData({
+      name: "",
+      email: "",
+      password: "",
+      phone: "",
+      gender: "",
+    });
+  };
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-violet-100 to-indigo-100 flex items-center justify-center p-5">
+
+      <div className="bg-white w-full max-w-lg rounded-3xl shadow-xl p-8 md:p-10">
+
+        {/* Heading */}
+        <div className="text-center mb-8">
+
+          <div className="bg-violet-100 w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4">
+            <UserRound className="text-violet-600" size={30} />
+          </div>
+
+          <h1 className="text-3xl font-bold text-gray-900">
+            Create Account
+          </h1>
+
+          <p className="text-gray-500 mt-2">
+            Fill in your details to get started.
+          </p>
+
+        </div>
+
+        {/* Form */}
+        <form onSubmit={handleSubmit} className="space-y-5">
+
+          {/* Name */}
+          <div>
+            <label className="block text-sm font-semibold text-gray-700 mb-2">
+              Full Name
+            </label>
+
+            <div className="relative">
+              <User className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={19} />
+
+              <input
+                type="text"
+                name="name"
+                value={formData.name}
+                onChange={handleChange}
+                placeholder="Enter your full name"
+                required
+                className="w-full pl-12 pr-4 py-3 border border-gray-200 rounded-xl outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-100 transition"
+              />
+            </div>
+          </div>
+
+          {/* Email */}
+          <div>
+            <label className="block text-sm font-semibold text-gray-700 mb-2">
+              Email Address
+            </label>
+
+            <div className="relative">
+              <Mail className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={19} />
+
+              <input
+                type="email"
+                name="email"
+                value={formData.email}
+                onChange={handleChange}
+                placeholder="Enter your email"
+                required
+                className="w-full pl-12 pr-4 py-3 border border-gray-200 rounded-xl outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-100 transition"
+              />
+            </div>
+          </div>
+
+          {/* Phone */}
+          <div>
+            <label className="block text-sm font-semibold text-gray-700 mb-2">
+              Phone Number
+            </label>
+
+            <div className="relative">
+              <Phone className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={19} />
+
+              <input
+                type="tel"
+                name="phone"
+                value={formData.phone}
+                onChange={handleChange}
+                placeholder="Enter your phone number"
+                required
+                className="w-full pl-12 pr-4 py-3 border border-gray-200 rounded-xl outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-100 transition"
+              />
+            </div>
+          </div>
+
+          {/* Password */}
+          <div>
+            <label className="block text-sm font-semibold text-gray-700 mb-2">
+              Password
+            </label>
+
+            <div className="relative">
+              <Lock className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={19} />
+
+              <input
+                type="password"
+                name="password"
+                value={formData.password}
+                onChange={handleChange}
+                placeholder="Enter your password"
+                minLength={8}
+                required
+                className="w-full pl-12 pr-4 py-3 border border-gray-200 rounded-xl outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-100 transition"
+              />
+            </div>
+          </div>
+
+          {/* Gender */}
+          <div>
+            <label className="block text-sm font-semibold text-gray-700 mb-2">
+              Gender
+            </label>
+
+            <select
+              name="gender"
+              value={formData.gender}
+              onChange={handleChange}
+              required
+              className="w-full px-4 py-3 border border-gray-200 rounded-xl outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-100 transition bg-white"
+            >
+              <option value="">Select Gender</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          {/* Submit */}
+          <button
+            type="submit"
+            className="w-full bg-violet-600 hover:bg-violet-700 text-white font-semibold py-4 rounded-xl transition duration-300 shadow-lg shadow-violet-200"
+          >
+            Create Account
+          </button>
+
+        </form>
+
+        {/* Footer */}
+        <p className="text-center text-gray-500 text-sm mt-7">
+          Already have an account?
+          <a href="/login" className="text-violet-600 font-semibold ml-1 hover:underline">
+            Login
+          </a>
+        </p>
+
+      </div>
+    </div>
+  );
+};
+
+export default Form;
+
 
           </div>
         </div>
