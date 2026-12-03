@@ -49,6 +49,31 @@ const Contact = () => {
           <div className="bg-blue-600 p-8 md:p-12">
 
             
+        {/* Cart Summary */}
+        <div className="mt-12 bg-white rounded-2xl p-6 shadow-sm">
+          <h2 className="text-xl font-bold mb-4">
+            Cart Summary
+          </h2>
+
+          {cart.length === 0 ? (
+            <p className="text-gray-500">Your cart is empty.</p>
+          ) : (
+            <>
+              {cart.map((item) => (
+                <div key={item.id} className="flex justify-between py-3 border-b">
+                  <span>{item.name} × {item.quantity}</span>
+                  <span className="font-semibold">
+                    ₹{(item.price * item.quantity).toLocaleString("en-IN")}
+                  </span>
+                </div>
+              ))}
+
+              <div className="flex justify-between mt-5 text-lg font-bold">
+                <span>Total</span>
+                <span className="text-violet-600">
+                  ₹{cart.reduce((total, item) => total + item.price * item.quantity, 0).toLocaleString("en-IN")}
+                </span>
+              </div>
 
             <p className="text-blue-100 mb-10">
               Let's connect! You can reach me through the following details.
