@@ -259,34 +259,6 @@ const ProductCard = () => {
                     </span>
                   </div>
 
-                  {/* Quantity */}
-                  <div className="flex items-center justify-between mt-5">
-
-                    <span className="text-sm font-semibold text-gray-700">
-                      Quantity
-                    </span>
-
-                    <div className="flex items-center gap-4 border rounded-lg px-3 py-2">
-                      <button
-                        onClick={() => updateQuantity(product.id, "minus")}
-                        className="text-gray-600 hover:text-violet-600"
-                      >
-                        <Minus size={16} />
-                      </button>
-
-                      <span className="font-semibold">
-                        {quantity}
-                      </span>
-
-                      <button
-                        onClick={() => updateQuantity(product.id, "plus")}
-                        className="text-gray-600 hover:text-violet-600"
-                      >
-                        <Plus size={16} />
-                      </button>
-                    </div>
-
-                  </div>
 
                   {/* Delivery */}
                   <div className="flex items-center gap-4 mt-5 text-xs text-gray-500">
@@ -327,7 +299,67 @@ const ProductCard = () => {
 
         </div>
 
-        {/* Cart Summary */}
+        
+                  {/* Quantity */}
+                  <div className="flex items-center justify-between mt-5">
+
+                    <span className="text-sm font-semibold text-gray-700">
+                      Quantity
+                    </span>
+
+                    <div className="flex items-center gap-4 border rounded-lg px-3 py-2">
+                     
+                  {/* Delivery */}
+                  <div className="flex items-center gap-4 mt-5 text-xs text-gray-500">
+                    <span className="flex items-center gap-1">
+                      <Truck size={15} />
+                      Free Delivery
+                    </span>
+                    <span className="flex items-center gap-1">
+                      <ShieldCheck size={15} />
+                      1 Year Warranty
+                    </span>
+                  </div>
+
+                  {/* Buttons */}
+                  <div className="flex gap-3 mt-6">
+
+                    <button
+                      onClick={() => addToCart(product)}
+                      className="flex-1 flex justify-center items-center gap-2 bg-violet-600 hover:bg-violet-700 text-white py-3 rounded-xl font-semibold transition"
+                    >
+                      <ShoppingCart size={18} />
+                      Add to Cart
+                    </button>
+
+                    <button
+                      onClick={() => alert(`Viewing ${product.name}`)}
+                      className="border border-gray-200 p-3 rounded-xl hover:bg-gray-100 transition"
+                    >
+                      <Eye size={20} />
+                    </button>
+
+                  </div>
+
+                </div>
+              </div>
+            );
+          })}
+
+        </div>
+
+        
+
+                      <button
+                        onClick={() => updateQuantity(product.id, "plus")}
+                        className="text-gray-600 hover:text-violet-600"
+                      >
+                        <Plus size={16} />
+                      </button>
+                    </div>
+
+                  </div>
+{/* Cart Summary */}
         <div className="mt-12 bg-white rounded-2xl p-6 shadow-sm">
           <h2 className="text-xl font-bold mb-4">
             Cart Summary
