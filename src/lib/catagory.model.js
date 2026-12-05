@@ -10,26 +10,33 @@ const categorySchema = new mongoose.Schema(
       trim: true,
     },
 
-    slug: {
-      type: String,
-      unique: true,
-      lowercase: true,
-      trim: true,
-    },
-
-    description: {
-      type: String,
-    },
-
-    image: {
-      type: String,
-    },
+   
 
     parentCategory: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "Category",
       default: null,
     },
+     role: {
+      type: String,
+      enum: ["user", "admin"],
+      default: "user",
+    },
+
+    address: [
+      {
+        fullName: String,
+        phone: String,
+        street: String,
+        city: String,
+        state: String,
+        pincode: String,
+        country: {
+          type: String,
+          default: "India",
+        },
+      },
+    ],
 
     isActive: {
       type: Boolean,
