@@ -7,8 +7,6 @@ cloudinary.config({
     api_secret: process.env.PUBLIC_CLOUDINEARY_API_SECRET
 });
 
-
-
 // console.log("Cloudinary config:", cloudinary.config());
 
 
