@@ -10,6 +10,7 @@ import {
 } from "../controllers/product.controller.js";
 
 import { verifyJWT } from "../middleware/auth.middleware.js";
+import { isAdmin } from "../middleware/admin.middleware.js";
 import upload from "../middleware/multer.middleware.js";
 
 const router = express.Router();
@@ -22,11 +23,23 @@ router.get("/:id", getSingleProduct);
 router.post(
   "/create",
   verifyJWT,
+  isAdmin,
   upload.array("images", 10),
   createProduct
 );
 
-router.put("/:id", verifyJWT, updateProduct);
-router.delete("/:id", verifyJWT, deleteProduct);
+router.put(
+  "/update/:id",
+  verifyJWT,
+  isAdmin,
+  updateProduct
+);
+
+router.delete(
+  "/delete/:id",
+  verifyJWT,
+  isAdmin,
+  deleteProduct
+);
 
 export default router;
