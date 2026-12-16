@@ -1,45 +1,43 @@
 
-import express from "express";
+import { Router } from "express";
 
 import {
   createProduct,
   getAllProducts,
-  getSingleProduct,
+  getProductById,
   updateProduct,
   deleteProduct,
+  getFeaturedProducts,
 } from "../controllers/product.controller.js";
 
 import { verifyJWT } from "../middleware/auth.middleware.js";
-import { isAdmin } from "../middleware/admin.middleware.js";
-import upload from "../middleware/multer.middleware.js";
+import { verifyAdmin } from "../middleware/admin.middleware.js";
+import { upload } from "../middleware/upload.middleware.js";
 
-const router = express.Router();
+const router = Router();
 
 // Public routes
 router.get("/", getAllProducts);
-router.get("/:id", getSingleProduct);
+router.get("/featured", getFeaturedProducts);
+router.get("/:id", getProductById);
 
 // Admin routes
 router.post(
-  "/create",
+  "/",
   verifyJWT,
-  isAdmin,
-  upload.array("images", 10),
+  verifyAdmin,
+  upload.array("images", 5),
   createProduct
 );
 
 router.put(
-  "/update/:id",
+  "/:id",
   verifyJWT,
-  isAdmin,
+  verifyAdmin,
+  upload.array("images", 5),
   updateProduct
 );
 
-router.delete(
-  "/delete/:id",
-  verifyJWT,
-  isAdmin,
-  deleteProduct
-);
+router.delete("/:id", verifyJWT, verifyAdmin, deleteProduct);
 
 export default router;
