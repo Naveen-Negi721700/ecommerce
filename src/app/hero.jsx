@@ -3,25 +3,27 @@ import React from "react";
 import { ArrowRight, Play, CheckCircle } from "lucide-react";
 
 const Hero = () => {
-  return (
-    <div className="min-h-screen bg-white">
 
+  return (
+
+    <div className="min-h-screen bg-white">
       {/* Navbar */}
       <nav className="max-w-7xl mx-auto px-6 py-6 flex justify-between items-center">
-
         <h1 className="text-2xl font-bold text-gray-900">
           Tech<span className="text-violet-600">Nova.</span>
         </h1>
-
         <div className="hidden md:flex items-center gap-8 text-gray-600">
           <a href="#" className="hover:text-violet-600">Home</a>
           <a href="#" className="hover:text-violet-600">About</a>
-          <a href="#" className="hover:text-violet-600">Services</a>
+          <a href="#" className="hover:text-violet-600">Services</a> 
           <a href="#" className="hover:text-violet-600">Contact</a>
+
         </div>
 
         <button className="bg-violet-600 text-white px-6 py-3 rounded-xl hover:bg-violet-700 transition">
+
           Get Started
+        
         </button>
 
       </nav>
