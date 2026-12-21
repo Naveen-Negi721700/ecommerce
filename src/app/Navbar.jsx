@@ -34,6 +34,15 @@ const Navbar = () => {
           </button>
         </div>
 
+     <button
+                  type="submit"
+                  disabled={placingOrder || checkingCoupon}
+                  className="w-full mt-6 bg-green-700 hover:bg-green-800 text-white font-semibold py-3 rounded-lg transition disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  {placingOrder
+                    ? "Placing Order..."
+                    : "Place Order"}
+                </button>
         {/* Mobile Menu Button */}
         <button
           onClick={() => setIsOpen(!isOpen)}
