@@ -6,7 +6,7 @@ import {
   Route,
 } from "react-router-dom";
 
-import OrderPage from "./pages/OrderPage";
+
 
 const App = () => {
   return (
