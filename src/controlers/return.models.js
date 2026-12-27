@@ -4,92 +4,19 @@ import mongoose from "mongoose";
 import Return from "../models/return.model.js";
 import Order from "../models/order.model.js";
 
-// 1. Create a return request
-const createReturnRequest = async (req, res) => {
+const getAllReturnRequests = async (req, res) => {
   try {
-    const { orderId, reason, description } = req.body;
+    const returns = await Return.find()
+      .populate("user", "name email")
+      .populate("order")
+      .sort({ createdAt: -1 });
 
-    if (!orderId || !reason) {
-      return res.status(400).json({
-        success: false,
-        message: "Order ID and return reason are required",
-      });
-    }
-
-    if (!mongoose.Types.ObjectId.isValid(orderId)) {
-      return res.status(400).json({
-        success: false,
-        message: "Invalid order ID",
-      });
-    }
-
-    const order = await Order.findById(orderId);
-
-    if (!order) {
-      return res.status(404).json({
-        success: false,
-        message: "Order not found",
-      });
-    }
-
-    // Customer can only return their own order
-    if (order.user.toString() !== req.user._id.toString()) {
-      return res.status(403).json({
-        success: false,
-        message: "You cannot return someone else's order",
-      });
-    }
-
-    // Only delivered orders can be returned
-    if (order.status !== "Delivered") {
-      return res.status(400).json({
-        success: false,
-        message: "Only delivered orders can be returned",
-      });
-    }
-
-    // Allow returns within 7 days of delivery
-    const deliveryEntry = order.trackingHistory?.findLast(
-      (entry) => entry.status === "Delivered"
-    );
-
-    const deliveryDate = deliveryEntry?.updatedAt;
-
-    if (
-      deliveryDate &&
-      Date.now() - new Date(deliveryDate).getTime() >
-        7 * 24 * 60 * 60 * 1000
-    ) {
-      return res.status(400).json({
-        success: false,
-        message: "The 7-day return period has expired",
-      });
-    }
-
-    const existingRequest = await Return.findOne({
-      order: orderId,
-    });
-
-    if (existingRequest) {
-      return res.status(409).json({
-        success: false,
-        message: "A return request already exists for this order",
-      });
-    }
-
-    const returnRequest = await Return.create({
-      order: orderId,
-      user: req.user._id,
-      reason,
-      description,
-      refundAmount: order.totalAmount,
-    });
-
-    return res.status(201).json({
+    return res.status(200).json({
       success: true,
-      message: "Return request created successfully",
-      data: returnRequest,
+      count: returns.length,
+      data: returns,
     });
+
   } catch (error) {
     return res.status(500).json({
       success: false,
@@ -97,6 +24,112 @@ const createReturnRequest = async (req, res) => {
     });
   }
 };
+
+
+// 4. Update Return Request (Admin)
+const updateReturnRequest = async (req, res) => {
+  try {
+    const { returnId } = req.params;
+
+    const {
+      status,
+      adminNote,
+      refundAmount,
+    } = req.body;
+
+    if (!mongoose.Types.ObjectId.isValid(returnId)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid return request ID",
+      });
+    }
+
+    const allowedStatuses = [
+      "Approved",
+      "Rejected",
+      "Completed",
+    ];
+
+    if (!allowedStatuses.includes(status)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid return status",
+      });
+    }
+
+    const returnRequest = await Return.findById(returnId);
+
+    if (!returnRequest) {
+      return res.status(404).json({
+        success: false,
+        message: "Return request not found",
+      });
+    }
+
+    // Validate status transition
+    if (returnRequest.status === "Pending") {
+      if (!["Approved", "Rejected"].includes(status)) {
+        return res.status(400).json({
+          success: false,
+          message: "Pending request must be approved or rejected first",
+        });
+      }
+    } else if (returnRequest.status === "Approved") {
+      if (status !== "Completed") {
+        return res.status(400).json({
+          success: false,
+          message: "Approved request can only be completed",
+        });
+      }
+    } else {
+      return res.status(400).json({
+        success: false,
+        message: "This return request is already closed",
+      });
+    }
+
+    // Validate refund amount
+    if (refundAmount !== undefined) {
+      if (
+        typeof refundAmount !== "number" ||
+        !Number.isFinite(refundAmount) ||
+        refundAmount < 0 ||
+        refundAmount > returnRequest.refundAmount
+      ) {
+        return res.status(400).json({
+          success: false,
+          message: "Invalid refund amount",
+        });
+      }
+
+      returnRequest.refundAmount = refundAmount;
+    }
+
+    returnRequest.status = status;
+
+    if (adminNote !== undefined) {
+      returnRequest.adminNote = adminNote;
+    }
+
+    // Complete only after the actual refund is confirmed
+    if (status === "Completed") {
+      returnRequest.processedAt = new Date();
+
+      const order = await Order.findById(returnRequest.order);
+
+      if (order) {
+        order.status = "Returned";
+
+        order.trackingHistory.push({
+          status: "Returned",
+          message: "Return and refund process completed",
+          updatedAt: new Date(),
+          updatedBy: req.user._id,
+        });
+
+        await order.save();
+      }
+    }
 
 
 // 2. Get logged-in user's return requests
@@ -251,7 +284,107 @@ const updateReturnRequest = async (req, res) => {
       message: error.message,
     });
   }
+};const getReturnById = async (req, res) => {
+  try {
+    const { returnId } = req.params;
+
+    if (!mongoose.Types.ObjectId.isValid(returnId)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid return ID",
+      });
+    }
+
+    const returnRequest = await Return.findById(returnId)
+      .populate("order")
+      .populate("user", "name email")
+      .populate("items.product", "name images price")
+      .populate("statusHistory.updatedBy", "name");
+
+    if (!returnRequest) {
+      return res.status(404).json({
+        success: false,
+        message: "Return request not found",
+      });
+    }
+
+    const isOwner =
+      returnRequest.user._id.toString() === req.user._id.toString();
+
+    if (!isOwner && req.user.role !== "admin") {
+      return res.status(403).json({
+        success: false,
+        message: "You are not allowed to view this return request",
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      data: returnRequest,
+    });
+  } catch (error) {
+    return res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
 };
+
+
+// 5. Cancel Pending Return Request (Customer)
+const cancelReturnRequest = async (req, res) => {
+  try {
+    const { returnId } = req.params;
+
+    if (!mongoose.Types.ObjectId.isValid(returnId)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid return ID",
+      });
+    }
+
+    const returnRequest = await Return.findOne({
+      _id: returnId,
+      user: req.user._id,
+    });
+
+    if (!returnRequest) {
+      return res.status(404).json({
+        success: false,
+        message: "Return request not found",
+      });
+    }
+
+    if (returnRequest.status !== "Pending") {
+      return res.status(400).json({
+        success: false,
+        message: "Only pending requests can be cancelled",
+      });
+    }
+
+    returnRequest.status = "Cancelled";
+
+    addHistory(
+      returnRequest,
+      "Cancelled",
+      "Return request cancelled by customer",
+      req.user._id
+    );
+
+    await returnRequest.save();
+
+    return res.status(200).json({
+      success: true,
+      message: "Return request cancelled successfully",
+      data: returnRequest,
+    });
+  } catch (error) {
+    return res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  
+
 
 
 export {
