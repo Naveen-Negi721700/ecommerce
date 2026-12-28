@@ -44,12 +44,6 @@ const updateReturnRequest = async (req, res) => {
       });
     }
 
-    const allowedStatuses = [
-      "Approved",
-      "Rejected",
-      "Completed",
-    ];
-
     if (!allowedStatuses.includes(status)) {
       return res.status(400).json({
         success: false,

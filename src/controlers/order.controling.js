@@ -4,16 +4,7 @@ import Order from "../models/order.model.js";
 
 // Get order tracking details
 const getOrderTracking = async (req, res) => {
-  try {
-    const { orderId } = req.params;
-
-    if (!mongoose.Types.ObjectId.isValid(orderId)) {
-      return res.status(400).json({
-        success: false,
-        message: "Invalid order ID",
-      });
-    }
-
+ 
     const order = await Order.findById(orderId)
       .select(
         "user status trackingNumber courierName trackingHistory items totalAmount createdAt"
@@ -64,12 +55,7 @@ const updateOrderTracking = async (req, res) => {
       courierName,
     } = req.body;
 
-    if (!mongoose.Types.ObjectId.isValid(orderId)) {
-      return res.status(400).json({
-        success: false,
-        message: "Invalid order ID",
-      });
-    }
+  
 
     const allowedStatuses = [
       "Order Placed",
@@ -98,12 +84,24 @@ const updateOrderTracking = async (req, res) => {
     }
 
     // Prevent updates to completed or cancelled orders
-    if (["Delivered", "Cancelled", "Returned"].includes(order.status)) {
-      return res.status(400).json({
-        success: false,
-        message: `Cannot update an order with status ${order.status}`,
-      });
+  
     }
+      try {
+        const { returnId } = req.params;
+    
+        const {
+          status,
+          adminNote,
+          refundAmount,
+        } = req.body;
+    
+        if (!mongoose.Types.ObjectId.isValid(returnId)) {
+          return res.status(400).json({
+            success: false,
+            message: "Invalid return request ID",
+          });
+        }
+    
 
     order.status = status;
 
