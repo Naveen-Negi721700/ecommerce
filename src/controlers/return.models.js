@@ -4,26 +4,6 @@ import mongoose from "mongoose";
 import Return from "../models/return.model.js";
 import Order from "../models/order.model.js";
 
-const getAllReturnRequests = async (req, res) => {
-  try {
-    const returns = await Return.find()
-      .populate("user", "name email")
-      .populate("order")
-      .sort({ createdAt: -1 });
-
-    return res.status(200).json({
-      success: true,
-      count: returns.length,
-      data: returns,
-    });
-
-  } catch (error) {
-    return res.status(500).json({
-      success: false,
-      message: error.message,
-    });
-  }
-};
 
 
 // 4. Update Return Request (Admin)
@@ -44,21 +24,7 @@ const updateReturnRequest = async (req, res) => {
       });
     }
 
-    if (!allowedStatuses.includes(status)) {
-      return res.status(400).json({
-        success: false,
-        message: "Invalid return status",
-      });
-    }
 
-    const returnRequest = await Return.findById(returnId);
-
-    if (!returnRequest) {
-      return res.status(404).json({
-        success: false,
-        message: "Return request not found",
-      });
-    }
 
     // Validate status transition
     if (returnRequest.status === "Pending") {
