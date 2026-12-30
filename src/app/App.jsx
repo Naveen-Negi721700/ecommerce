@@ -1,5 +1,8 @@
 
 import React from "react";
+import Wishlist from "./pages/Wishlist";
+
+<Route path="/wishlist" element={<Wishlist />} />
 import {
   BrowserRouter,
   Routes,
