@@ -1,5 +1,10 @@
 
 import React, { useEffect, useState } from "react";
+import CompareProducts from "./pages/CompareProducts";
+import RecentlyViewed from "./components/RecentlyViewed";
+
+<Route path="/compare" element={<CompareProducts />} />
+<Route path="/recently-viewed" element={<RecentlyViewed />} />
 import {
   Clock,
   Trash2,
@@ -270,23 +275,7 @@ const RecentlyViewed = () => {
       <div className="max-w-7xl mx-auto">
 
         {/* Heading */}
-        <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
-
-          <div className="flex items-center gap-3">
-            <div className="bg-blue-100 p-3 rounded-xl">
-              <Clock className="text-blue-600" size={27} />
-            </div>
-
-            <div>
-              <h1 className="text-3xl font-bold text-gray-900">
-                Recently Viewed
-              </h1>
-
-              <p className="text-gray-500 mt-1">
-                Continue exploring the products you viewed.
-              </p>
-            </div>
-          </div>
+       
 
           {products.length > 0 && (
             <button
@@ -300,6 +289,9 @@ const RecentlyViewed = () => {
           )}
 
         </div>
+        <Link to="/compare">Compare Products</Link>
+
+<Link to="/recently-viewed">Recently Viewed</Link>
 
         {/* Empty State */}
         {products.length === 0 ? (
